@@ -1,0 +1,117 @@
+{
+  "name": "Text To Speech Free",
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/audio/speech",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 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"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "model",
+              "value": "=canopylabs/orpheus-v1-english"
+            },
+            {
+              "name": "input",
+              "value": "={{ $json.chatInput }}"
+            },
+            {
+              "name": "voice",
+              "value": "troy"
+            },
+            {
+              "name": "response_format",
+              "value": "wav"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "english.wav"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        368,
+        -112
+      ],
+      "id": "33fabf94-df64-41a7-9888-2eab5fbed232",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        32,
+        -112
+      ],
+      "id": "53be8e90-e1e5-4a1c-8d9d-745a03744077",
+      "name": "When chat message received",
+      "webhookId": "833bb285-4c85-4966-a4c6-689616f60d04"
+    },
+    {
+      "parameters": {
+        "content": "## Text To Speech ##\n",
+        "height": 192,
+        "width": 592
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        -160
+      ],
+      "typeVersion": 1,
+      "id": "2afc1e30-d94c-4799-a806-f52fbded7766",
+      "name": "Sticky Note1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "HTTP Request": {
+      "main": [
+        []
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "49b8eeba-91e3-486d-ac04-26c9dbb4493a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0454814d4ab80855dcb2d4b2f2a396f7cea09e6f9d717e8d8181e3bbb14a19a5"
+  },
+  "id": "wttkvkQHN2IzaglV",
+  "tags": []
+}
